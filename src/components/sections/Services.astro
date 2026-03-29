@@ -1,0 +1,106 @@
+---
+const tabs = [
+  { id: "reno", label: "Renovations" },
+  { id: "garden", label: "Garden rooms" },
+  { id: "full", label: "Full home" },
+] as const;
+
+const projects = [
+  {
+    title: "Kitchen & rear extension",
+    body: "Light-filled family hub with concealed storage and durable surfaces.",
+    img: "https://picsum.photos/seed/harris-p1/800/600",
+  },
+  {
+    title: "Garden studio",
+    body: "Insulated workspace with bi-fold opening to the terrace.",
+    img: "https://picsum.photos/seed/harris-p2/800/600",
+  },
+  {
+    title: "Whole-home refresh",
+    body: "Coordinated trades, one timeline — bathrooms, floors, and joinery.",
+    img: "https://picsum.photos/seed/harris-p3/800/600",
+  },
+];
+---
+
+<section class="section" id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="showcase__head">
+      <p class="eyebrow">Featured work</p>
+      <h2 id="services-heading">Projects shaped around how you live</h2>
+      <p>
+        Placeholder imagery for layout — swap for your photography when ready. Use the toggles
+        to mimic a filtered catalogue.
+      </p>
+    </div>
+
+    <div class="showcase__controls" style="text-align: center;">
+      <div class="segmented" role="group" aria-label="Project type">
+        {
+          tabs.map((t, i) => (
+            <button
+              type="button"
+              class="segmented__btn"
+              data-tab={t.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      tabs.map((t, i) => (
+        <div class="showcase-panel" data-panel={t.id} hidden={i !== 0}>
+          <div class="filter-bar" aria-hidden="true">
+            <span class="filter-bar__fake">Type — {t.label}</span>
+            <span class="filter-bar__fake">Location — Your area</span>
+            <span class="filter-bar__fake">Budget — Guide range</span>
+            <div class="filter-bar__cta">
+              <a class="btn btn--primary" href="#contact" style="width: 100%; text-align: center;">
+                Plan my build
+              </a>
+            </div>
+          </div>
+          <div class="project-grid">
+            {projects.map((p) => (
+              <article class="project-card">
+                <div class="project-card__img">
+                  <img src={p.img} alt="" width="800" height="600" loading="lazy" />
+                </div>
+                <div class="project-card__body">
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".segmented__btn");
+  const panels = document.querySelectorAll<HTMLElement>(".showcase-panel");
+
+  function activate(id: string) {
+    buttons.forEach((b) => {
+      b.setAttribute("aria-pressed", b.dataset.tab === id ? "true" : "false");
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.panel !== id;
+    });
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.tab;
+      if (id) activate(id);
+    });
+  });
+</script>

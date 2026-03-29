@@ -1,0 +1,46 @@
+/* Minimal luxury editorial — single palette (Atera-inspired) */
+:root {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --text-h1: clamp(2.5rem, 6vw, 4rem);
+  --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-h3: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+  --text-nav: 0.9375rem;
+
+  --color-bg: #fafafa;
+  --color-bg-warm: #f3f1ec;
+  --color-surface: #ffffff;
+  --color-text: #0a0a0a;
+  --color-heading: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-faint: #9a9a9a;
+
+  --color-inverse-bg: #0a0a0a;
+  --color-inverse-text: #fafafa;
+
+  --color-border: #e8e8e8;
+  --color-border-strong: #d4d4d4;
+
+  --radius-pill: 9999px;
+  --radius-lg: 2rem;
+  --radius-md: 1.25rem;
+  --radius-sm: 0.75rem;
+
+  --space-xs: 0.35rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-section: clamp(3.5rem, 10vw, 6rem);
+  --space-gutter: clamp(1rem, 4vw, 1.75rem);
+  --container-max: 75rem;
+
+  --shadow-soft: 0 24px 60px rgba(10, 10, 10, 0.06);
+  --header-h: 4.5rem;
+
+  --btn-primary-hover-bg: #1f1f1f;
+  --btn-primary-hover-border: #1f1f1f;
+}

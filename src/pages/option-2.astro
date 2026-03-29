@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/layout/SiteHeader.astro";
+import HomeDemoSections from "../components/layout/HomeDemoSections.astro";
+---
+
+<BaseLayout theme="option-2" canonicalPath="/option-2">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <SiteHeader currentPath={Astro.url.pathname} />
+
+  <HomeDemoSections />
+
+  <!-- <Footer /> -->
+</BaseLayout>

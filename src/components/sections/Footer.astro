@@ -1,0 +1,44 @@
+---
+import { withBase } from "../../utils/baseUrl";
+
+const logoSrc = withBase("/images/harris-logo.png");
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div>
+        <a
+          class="site-header__brand"
+          href={withBase("/")}
+          style="margin-bottom: var(--space-sm); text-decoration: none;"
+        >
+          <img src={logoSrc} alt="" width="48" height="49" loading="lazy" decoding="async" />
+          <span class="site-header__logo-text">Harris Property</span>
+        </a>
+        <p style="font-size: var(--text-small); color: var(--color-muted); max-width: 36ch;">
+          Renovations and bespoke garden rooms. Add your registered address, company number, and
+          service areas here.
+        </p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Explore</h3>
+        <ul class="footer-list">
+          <li><a href={withBase("/")}>Home</a></li>
+          <li><a href="#services">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Legal</h3>
+        <ul class="footer-list">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-copy">
+      © {new Date().getFullYear()} Harris Property Renovations &amp; Bespoke Garden Rooms
+    </p>
+  </div>
+</footer>

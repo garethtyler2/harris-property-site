@@ -1,0 +1,58 @@
+---
+import { stripBaseFromPathname, withBase } from "../../utils/baseUrl";
+
+interface Props {
+  /** `Astro.url.pathname` (includes GitHub Pages base when deployed) */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const logoSrc = withBase("/images/harris-logo.png");
+
+function normalizePath(path: string) {
+  if (path === "/" || path === "") return "/";
+  return path.replace(/\/$/, "");
+}
+
+const active = normalizePath(stripBaseFromPathname(currentPath));
+
+const navItems = [
+  { path: "/", label: "Option 1" },
+  { path: "/option-2", label: "Option 2" },
+  { path: "/option-3", label: "Option 3" },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__grid">
+    <a class="site-header__brand" href={withBase("/")} aria-label="Harris Property — home">
+      <img
+        src={logoSrc}
+        alt=""
+        width="44"
+        height="45"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="site-header__logo-text">Harris Property</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a
+            class="nav-link"
+            href={withBase(item.path)}
+            aria-current={active === normalizePath(item.path) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary" href="#contact">Get started</a>
+    </div>
+  </div>
+</header>

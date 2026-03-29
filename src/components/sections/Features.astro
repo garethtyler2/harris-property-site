@@ -1,0 +1,37 @@
+---
+const glassImages = [
+  { src: "https://picsum.photos/seed/harris-glass1/600/800", label: "Residential design" },
+  { src: "https://picsum.photos/seed/harris-glass2/600/800", label: "Interior curation" },
+  { src: "https://picsum.photos/seed/harris-glass3/600/800", label: "Build collaboration" },
+];
+---
+
+<section class="features section section--muted" aria-labelledby="features-heading">
+  <div class="container">
+    <p class="eyebrow">How we work</p>
+    <h2 id="features-heading" style="max-width: 20ch;">
+      Design-led thinking, trades-led delivery
+    </h2>
+    <p style="max-width: 42ch; color: var(--color-muted); margin-bottom: var(--space-md);">
+      Three lenses — aligned with how serious renovation projects actually move from idea to
+      handover.
+    </p>
+    <div class="features__actions">
+      <a class="btn btn--primary" href="#contact">Book a consultation</a>
+      <a class="btn btn--outline" href="#contact">Request a callback</a>
+    </div>
+    <div class="features__row">
+      {
+        glassImages.map((item) => (
+          <div class="glass-house">
+            <div class="glass-house__media" aria-hidden="true">
+              <img src={item.src} alt="" width="600" height="800" loading="lazy" />
+            </div>
+            <div class="glass-house__veil" />
+            <p class="glass-house__label">{item.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

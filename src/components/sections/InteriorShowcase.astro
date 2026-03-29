@@ -1,0 +1,93 @@
+---
+const scenes = [
+  {
+    id: "kitchen",
+    label: "Kitchen",
+    caption: "Starting from a tailored design brief",
+    img: "https://picsum.photos/seed/harris-int1/1400/900",
+  },
+  {
+    id: "garden",
+    label: "Garden room",
+    caption: "Year-round comfort and natural light",
+    img: "https://picsum.photos/seed/harris-int2/1400/900",
+  },
+  {
+    id: "bath",
+    label: "Bathroom",
+    caption: "Quiet materials and precise detailing",
+    img: "https://picsum.photos/seed/harris-int3/1400/900",
+  },
+  {
+    id: "living",
+    label: "Living",
+    caption: "Open flow without losing warmth",
+    img: "https://picsum.photos/seed/harris-int4/1400/900",
+  },
+];
+---
+
+<section class="section section--muted" aria-labelledby="interior-heading">
+  <div class="container">
+    <p class="eyebrow">Experience the finish</p>
+    <div class="spotlight" data-spotlight>
+      <div class="spotlight__img">
+        <img
+          src={scenes[0].img}
+          alt="Interior photography showcasing project quality"
+          width="1400"
+          height="900"
+          loading="lazy"
+          data-spotlight-img
+        />
+      </div>
+      <div class="spotlight__veil" aria-hidden="true" />
+      <div class="spotlight__content">
+        <div class="spotlight__top">
+          <h2 id="interior-heading" style="margin: 0;">See the level of finish we build towards.</h2>
+          <span class="spotlight__meta" data-spotlight-caption>{scenes[0].caption}</span>
+        </div>
+        <div class="spotlight__pills" role="group" aria-label="Room focus">
+          {
+            scenes.map((s, i) => (
+              <button
+                type="button"
+                class="spotlight__pill"
+                data-scene={s.id}
+                data-img={s.img}
+                data-caption={s.caption}
+                aria-pressed={i === 0 ? "true" : "false"}
+              >
+                {s.label}
+              </button>
+            ))
+          }
+          <a class="spotlight__pill" href="#contact" style="text-decoration: none; opacity: 1;">
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector("[data-spotlight]");
+  if (root) {
+    const img = root.querySelector<HTMLImageElement>("[data-spotlight-img]");
+    const caption = root.querySelector<HTMLElement>("[data-spotlight-caption]");
+    const pills = root.querySelectorAll<HTMLButtonElement>(".spotlight__pill[data-scene]");
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const src = pill.dataset.img;
+        const cap = pill.dataset.caption;
+        if (img && src) img.src = src;
+        if (caption && cap) caption.textContent = cap;
+        pills.forEach((p) => {
+          p.setAttribute("aria-pressed", p === pill ? "true" : "false");
+        });
+      });
+    });
+  }
+</script>

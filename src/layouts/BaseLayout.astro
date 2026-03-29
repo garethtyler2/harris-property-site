@@ -1,0 +1,97 @@
+---
+import "../styles/tokens.css";
+import "../styles/themes.css";
+import "../styles/global.css";
+import "../styles/sections.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  /** Visual theme for demo routes */
+  theme?: "default" | "option-2" | "option-3";
+  /** Path for canonical + OG URL, e.g. "/" or "/option-2/" */
+  canonicalPath?: string;
+}
+
+const siteRoot =
+  Astro.site != null
+    ? new URL(import.meta.env.BASE_URL, Astro.site)
+    : new URL("https://example.com/");
+
+function pageCanonicalUrl(path: string): string {
+  const p = path === "/" ? "" : path.replace(/^\//, "").replace(/\/?$/, "");
+  if (!p) return new URL(".", siteRoot).href;
+  return new URL(`${p}/`, siteRoot).href;
+}
+
+const {
+  title = "Harris Property Renovations & Bespoke Garden Rooms",
+  description = "Quality home renovations and bespoke garden rooms — calm spaces, careful craft, and clear communication from first sketch to handover.",
+  ogImage: ogImageProp,
+  theme = "default",
+  canonicalPath = "/",
+} = Astro.props;
+
+const ogImage =
+  ogImageProp ?? new URL("images/harris-logo.png", siteRoot).href;
+
+const themeAttr = theme === "default" ? undefined : theme;
+const canonicalUrl = pageCanonicalUrl(canonicalPath);
+---
+
+<!doctype html>
+<html lang="en-GB" data-theme={themeAttr}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: "Harris Property Renovations & Bespoke Garden Rooms",
+      description,
+      url: canonicalUrl,
+      image: ogImage,
+      areaServed: {
+        "@type": "Country",
+        name: "United Kingdom",
+      },
+      serviceType: [
+        "Property renovations",
+        "Home improvements",
+        "Bespoke garden rooms",
+      ],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
